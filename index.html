@@ -147,5 +147,78 @@ if(board&&updates.length===0){board.innerHTML='<div class="muted" style="padding
 })();
 </script>
 
+
+<style id="nexora-hover-polish">
+/* Subtle, colourful hover feedback across Nexora */
+button, a.btn, .nav button, .mobilebar button, .quick, .pill, .calcgrid button, .musiccontrols button {
+  transition: transform .22s cubic-bezier(.2,.75,.25,1), background .22s ease,
+    border-color .22s ease, color .22s ease, box-shadow .22s ease, filter .22s ease;
+}
+button:hover, a.btn:hover {
+  transform: translateY(-2px) scale(1.025);
+  filter: saturate(1.18) brightness(1.08);
+  box-shadow: 0 8px 22px rgba(112,91,230,.22);
+}
+button:active, a.btn:active {
+  transform: translateY(0) scale(.985);
+  box-shadow: none;
+}
+button:focus-visible, a:focus-visible {
+  outline: 2px solid #9d8aff;
+  outline-offset: 3px;
+}
+.nav button:hover, .nav button.active {
+  color: #fff;
+  background: linear-gradient(105deg, #6547c9 0%, #397fc4 55%, #278f9b 100%);
+  border-color: #9c8aff;
+  box-shadow: 0 7px 20px rgba(100,75,205,.25);
+}
+.quick {
+  background: linear-gradient(135deg, #202943, #20213b);
+  border-color: #3d4b70;
+}
+.quick:hover {
+  color: #fff;
+  background: linear-gradient(120deg, #4d3a9b, #276d9e 65%, #187d82);
+  border-color: #9c8aff;
+  box-shadow: 0 10px 26px rgba(76,119,220,.25);
+}
+.btn {
+  background: linear-gradient(110deg, #287fda, #7651dc 58%, #a34dbb);
+  box-shadow: 0 5px 15px rgba(104,82,218,.18);
+}
+.btn:hover {
+  background: linear-gradient(110deg, #399df4, #9069f2 58%, #c05bcf);
+  box-shadow: 0 9px 24px rgba(116,87,231,.32);
+}
+.btn.secondary:hover, .pill:hover, .calcgrid button:hover, .musiccontrols button:hover {
+  color: #fff;
+  background: linear-gradient(115deg, #394b7b, #55418d);
+  border-color: #8e80ed;
+}
+.btn.danger:hover {
+  background: linear-gradient(115deg, #a33e65, #773d83);
+  border-color: #d47aa0;
+}
+.mobilebar button:hover, .mobilebar button.active {
+  color: #a895ff;
+  text-shadow: 0 0 14px rgba(160,135,255,.5);
+}
+body.light .nav button:hover, body.light .nav button.active {
+  color: #fff;
+}
+body.light .quick:hover, body.light .pill:hover,
+body.light .btn.secondary:hover, body.light .calcgrid button:hover {
+  color: #fff;
+}
+@media (hover: none) {
+  button:hover, a.btn:hover { transform: none; box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  button, a.btn, .nav button, .mobilebar button, .quick, .pill,
+  .calcgrid button, .musiccontrols button { transition: none; }
+}
+</style>
+
 </body>
 </html>
